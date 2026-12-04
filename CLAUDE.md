@@ -72,11 +72,14 @@ The add-on lives entirely under [`proxy-manager/`](proxy-manager/):
   was produced.
 
 - **Check versions beyond upstream, too.** Upstream's Renovate can lag, so the
-  fork may pin newer versions than upstream (since v4.2.1: `nodejs`,
-  `apache2-utils`; since v4.3.0 also `ARG NGINX_PROXY_MANAGER_VERSION`, taken
-  before upstream merged its own bump). On a re-sync, keep whichever pin is
-  newer: copying upstream's `Dockerfile` wholesale would otherwise downgrade
-  them, and a lower NPM version would also no longer match patches 0004/0005. Quick check: NodeSource
+  fork may pin newer versions than upstream (it has been ahead on `nodejs`,
+  `apache2-utils`, `openssl`/`libssl-dev` and, from v4.3.0 until upstream
+  caught up on 2026-12-02, `ARG NGINX_PROXY_MANAGER_VERSION`; compare the two
+  `Dockerfile`s to see which pins are ahead right now). On a re-sync, keep
+  whichever pin is newer: copying upstream's `Dockerfile` wholesale would
+  otherwise downgrade them, and a lower NPM version would also no longer match
+  patches 0004/0005. Pinning `openssl` also pins the `libssl3t64` that nginx
+  uses for TLS, so treat OpenSSL security updates as relevant. Quick check: NodeSource
   `https://deb.nodesource.com/node_22.x/dists/nodistro/main/binary-arm64/Packages`;
   Debian `deb.debian.org/debian/dists/trixie{,-updates}` plus
   `security.debian.org/debian-security/dists/trixie-security`

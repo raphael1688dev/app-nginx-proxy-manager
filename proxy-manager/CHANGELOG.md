@@ -32,9 +32,11 @@ All notable changes to this add-on are documented in this file.
   image fail to build (`Version '2.8-2' for 'patch' was not found`).
   - `patch` `2.8-2` → `2.8-2+deb13u1` (fixes CVE-2026-115207, out-of-tree
     file creation).
-  - `openssl` and `libssl-dev` `3.5.7-1~deb13u3` → `3.5.9-1~deb13u1`
-    (OpenSSL 3.5.9). The old version is still listed in `trixie-security`,
-    but will disappear from there too.
+  - `openssl` and `libssl-dev` `3.5.7-1~deb13u3` → `3.5.10-1~deb13u1`
+    (OpenSSL 3.5.10, Debian security update DSA-6682-1 of 2026-12-04, a batch
+    of low-severity fixes in QUIC, CMS/PKCS#7, CRL and DER handling). The
+    `openssl` pin also pulls the matching `libssl3t64`, which nginx uses for
+    TLS. Ahead of upstream.
 - Patches `0004` and `0005` apply to `v2.17.1` exactly, without changes.
 
 ### ✅ Verified before release
