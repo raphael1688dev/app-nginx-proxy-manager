@@ -15,17 +15,33 @@ All notable changes to this add-on are documented in this file.
   - Dependency updates (Vite, better-sqlite3, Tabler).
   - Its "OpenResty with backported fixes" note does not apply here: this
     add-on uses nginx from nginx.org, already at 1.31.9 with those fixes.
-- **nginx** `1.31.9` → `1.31.10` (`nginx=1.31.10-1~trixie`, nginx.org
-  mainline). Fixes excessive CPU use that a client could cause with
-  `ssl_early_data` (CVE-2026-132779; the add-on's own configuration does not
-  use that directive) and nginx hogging the CPU on SSL connections to
-  backends, which proxy hosts that forward over `https` use. Ahead of
-  upstream.
+- **nginx** `1.31.9` → `1.31.11` (`nginx=1.31.11-1~trixie`, nginx.org
+  mainline), two security releases:
+  - 1.31.11 fixes 6 CVEs: a worker crash with TLSv1.3 when a connection goes
+    keepalive with a write pending, use-after-free bugs in subrequests and in
+    HTTP/3 with OCSP stapling, a buffer overflow when proxying to FastCGI,
+    SCGI or uwsgi with `underscores_in_headers`, memory disclosure through
+    `$document_root`, and an `mp4` module overflow.
+  - 1.31.10 fixes excessive CPU use that a client could cause with
+    `ssl_early_data` (CVE-2026-132779; the add-on's own configuration does
+    not use that directive) and nginx hogging the CPU on SSL connections to
+    backends, which proxy hosts that forward over `https` use.
+- **Node.js** `22.23.5` → `22.24.0` (`nodejs=22.24.0-1nodesource1`), a
+  security release: 4 high- and many medium-severity fixes in `http2`, `tls`
+  and `crypto`, and its bundled OpenSSL moves to 3.5.10. Ahead of upstream.
+- **certbot** `5.10.0` → `5.11.0` (`ARG CERTBOT_VERSION`). ⚠️ New ECDSA keys
+  now use the P-384 curve instead of P-256. Nginx Proxy Manager asks certbot
+  for a key type but not for a curve, so certificates set to ECDSA switch to
+  P-384 at their next issue or renewal; RSA certificates (the default) are
+  unaffected. All current browsers support P-384.
 - **debian-base** `9.5.2` → `9.6.0` (`ARG BUILD_FROM`), matching upstream:
   the base image moves to Debian 13.8 and bashio 0.20.0 (can reach the
   Supervisor over its Unix socket, fixes a cache race). The add-on's startup
   scripts only use bashio's logging, exit, and DNS helpers, which are
   unchanged.
+- **apache2-utils** `2.4.71-1~deb13u1` → `2.4.72-1~deb13u1` (Debian security
+  update; its CVEs are in Apache HTTP Server modules, and the add-on only uses
+  `htpasswd`). Ahead of upstream.
 - **Debian 13.8** point release (2026-11-21) re-pins, needed to build at all:
   apt only installs versions still listed in the archive's package index, and
   the point release replaced `patch` `2.8-2` there, so the old pin made the
