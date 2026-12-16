@@ -29,11 +29,16 @@ All notable changes to this add-on are documented in this file.
 - **Node.js** `22.23.5` → `22.24.0` (`nodejs=22.24.0-1nodesource1`), a
   security release: 4 high- and many medium-severity fixes in `http2`, `tls`
   and `crypto`, and its bundled OpenSSL moves to 3.5.10. Ahead of upstream.
-- **certbot** `5.10.0` → `5.11.0` (`ARG CERTBOT_VERSION`). ⚠️ New ECDSA keys
-  now use the P-384 curve instead of P-256. Nginx Proxy Manager asks certbot
-  for a key type but not for a curve, so certificates set to ECDSA switch to
-  P-384 at their next issue or renewal; RSA certificates (the default) are
-  unaffected. All current browsers support P-384.
+- **certbot** `5.10.0` → `5.12.0` (`ARG CERTBOT_VERSION`).
+  - ⚠️ Since 5.11.0, new ECDSA keys use the P-384 curve instead of P-256.
+    Nginx Proxy Manager asks certbot for a key type but not for a curve, so
+    certificates set to ECDSA switch to P-384 at their next issue or renewal;
+    RSA certificates (the default) are unaffected. All current browsers
+    support P-384.
+  - 5.12.0 requires josepy 2.4.0, which fixes two josepy advisories (they
+    mainly affect ACME servers), shows key strength in `certbot certificates`,
+    and drops Python 3.10 (the add-on's venv uses Python 3.13). Ahead of
+    upstream.
 - **debian-base** `9.5.2` → `9.6.0` (`ARG BUILD_FROM`), matching upstream:
   the base image moves to Debian 13.8 and bashio 0.20.0 (can reach the
   Supervisor over its Unix socket, fixes a cache race). The add-on's startup
