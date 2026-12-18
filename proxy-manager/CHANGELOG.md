@@ -37,8 +37,15 @@ All notable changes to this add-on are documented in this file.
     support P-384.
   - 5.12.0 requires josepy 2.4.0, which fixes two josepy advisories (they
     mainly affect ACME servers), shows key strength in `certbot certificates`,
-    and drops Python 3.10 (the add-on's venv uses Python 3.13). Ahead of
-    upstream.
+    and drops Python 3.10 (the add-on's venv uses Python 3.13).
+  - 5.12.1 changes nothing in the packages this add-on installs from PyPI:
+    its fix holds `dns-lexicon` at 3.25.2 only in certbot's own snap and
+    Docker builds. Ahead of upstream.
+  - ⚠️ Known issue, not fixed here: `dns-lexicon` 3.26 and later break the
+    OVH DNS provider. Nginx Proxy Manager installs a DNS plugin the first
+    time a provider is used, with the newest `dns-lexicon`, so a new OVH DNS
+    certificate can fail. Other DNS providers and HTTP validation are not
+    affected.
 - **debian-base** `9.5.2` → `9.6.0` (`ARG BUILD_FROM`), matching upstream:
   the base image moves to Debian 13.8 and bashio 0.20.0 (can reach the
   Supervisor over its Unix socket, fixes a cache race). The add-on's startup
