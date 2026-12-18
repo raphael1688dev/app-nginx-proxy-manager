@@ -29,7 +29,7 @@ All notable changes to this add-on are documented in this file.
 - **Node.js** `22.23.5` → `22.24.0` (`nodejs=22.24.0-1nodesource1`), a
   security release: 4 high- and many medium-severity fixes in `http2`, `tls`
   and `crypto`, and its bundled OpenSSL moves to 3.5.10. Ahead of upstream.
-- **certbot** `5.10.0` → `5.12.0` (`ARG CERTBOT_VERSION`).
+- **certbot** `5.10.0` → `5.12.1` (`ARG CERTBOT_VERSION`).
   - ⚠️ Since 5.11.0, new ECDSA keys use the P-384 curve instead of P-256.
     Nginx Proxy Manager asks certbot for a key type but not for a curve, so
     certificates set to ECDSA switch to P-384 at their next issue or renewal;
